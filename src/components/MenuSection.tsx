@@ -1,9 +1,12 @@
 import { Star, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/components/cart/Cart";
+import { openZomatoForAmigos } from "@/utils/ZomatoRedirect";
 
 interface MenuItem {
   name: string;
   price: string;
+  basePrice: number;
   image: string;
   category: string;
   isBestseller?: boolean;
@@ -14,6 +17,7 @@ const menuItems: MenuItem[] = [
   {
     name: "Classic Chicken Burger",
     price: "₹120-150",
+    basePrice: 135,
     image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80",
     category: "Burgers",
     isBestseller: true,
@@ -22,6 +26,7 @@ const menuItems: MenuItem[] = [
   {
     name: "Paneer Tikka Wrap",
     price: "₹100-130",
+    basePrice: 115,
     image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&q=80",
     category: "Wraps",
     isBestseller: true,
@@ -30,6 +35,7 @@ const menuItems: MenuItem[] = [
   {
     name: "Loaded Cheese Fries",
     price: "₹80-120",
+    basePrice: 100,
     image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80",
     category: "Fries",
     isBestseller: true,
@@ -38,6 +44,7 @@ const menuItems: MenuItem[] = [
   {
     name: "Chicken Sub",
     price: "₹130-160",
+    basePrice: 145,
     image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=400&q=80",
     category: "Subs",
     isVeg: false,
@@ -45,6 +52,7 @@ const menuItems: MenuItem[] = [
   {
     name: "Virgin Mojito",
     price: "₹60-80",
+    basePrice: 70,
     image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80",
     category: "Beverages",
     isBestseller: true,
@@ -53,6 +61,7 @@ const menuItems: MenuItem[] = [
   {
     name: "Masala Maggie",
     price: "₹50-80",
+    basePrice: 60,
     image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&q=80",
     category: "Maggie",
     isVeg: true,
@@ -60,6 +69,7 @@ const menuItems: MenuItem[] = [
   {
     name: "Double Patty Burger",
     price: "₹160-200",
+    basePrice: 180,
     image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&q=80",
     category: "Burgers",
     isVeg: false,
@@ -67,6 +77,7 @@ const menuItems: MenuItem[] = [
   {
     name: "Cold Coffee",
     price: "₹70-100",
+    basePrice: 85,
     image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80",
     category: "Beverages",
     isBestseller: true,
@@ -75,6 +86,8 @@ const menuItems: MenuItem[] = [
 ];
 
 const MenuSection = () => {
+  const { addItem, openCart } = useCart();
+
   return (
     <section id="menu" className="section-padding bg-charcoal text-cream">
       <div className="container mx-auto">
@@ -133,6 +146,20 @@ const MenuSection = () => {
                   {item.name}
                 </h3>
                 <p className="text-warm-orange font-bold text-xl">{item.price}</p>
+                <Button
+                  size="sm"
+                  className="mt-3 w-full bg-warm-orange hover:bg-warm-orange-dark text-white rounded-full"
+                  type="button"
+                  onClick={() =>
+                    addItem({
+                      name: item.name,
+                      price: item.basePrice,
+                    })
+                  }
+                  aria-label={`Add ${item.name} to cart`}
+                >
+                  Add to Cart
+                </Button>
               </div>
             </div>
           ))}
@@ -143,18 +170,19 @@ const MenuSection = () => {
           <Button 
             size="lg" 
             className="bg-[#E23744] hover:bg-[#c92f3c] text-white px-8 py-6 text-lg rounded-full"
-            onClick={() => window.open('https://www.zomato.com', '_blank')}
+            type="button"
+            onClick={openZomatoForAmigos}
           >
             <ExternalLink className="w-5 h-5 mr-2" />
-            View Full Menu on Zomato
+            View Amigos Kitchen on Zomato
           </Button>
-          <Button 
-            size="lg" 
-            className="bg-[#FC8019] hover:bg-[#e67316] text-white px-8 py-6 text-lg rounded-full"
-            onClick={() => window.open('https://www.swiggy.com', '_blank')}
+          <Button
+            size="lg"
+            className="bg-warm-orange hover:bg-warm-orange-dark text-white px-8 py-6 text-lg rounded-full"
+            type="button"
+            onClick={openCart}
           >
-            <ExternalLink className="w-5 h-5 mr-2" />
-            Order on Swiggy
+            View Cart & Checkout
           </Button>
         </div>
       </div>

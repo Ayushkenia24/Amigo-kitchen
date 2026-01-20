@@ -1,7 +1,11 @@
 import { Phone, Star, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/components/cart/Cart";
+import { openZomatoForAmigos } from "@/utils/ZomatoRedirect";
 
 const HeroSection = () => {
+  const { openCart } = useCart();
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -66,21 +70,24 @@ const HeroSection = () => {
           <Button 
             size="lg" 
             className="bg-[#E23744] hover:bg-[#c92f3c] text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-            onClick={() => window.open('https://www.zomato.com', '_blank')}
+            type="button"
+            onClick={openZomatoForAmigos}
           >
-            🍽️ Order on Zomato
+            🍽️ Amigos Kitchen on Zomato
           </Button>
           <Button 
             size="lg" 
-            className="bg-[#FC8019] hover:bg-[#e67316] text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-            onClick={() => window.open('https://www.swiggy.com', '_blank')}
+            className="bg-warm-orange hover:bg-warm-orange-dark text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            type="button"
+            onClick={openCart}
           >
-            🛵 Order on Swiggy
+            🛒 View Cart & Checkout
           </Button>
           <Button 
             size="lg" 
             variant="outline"
             className="border-2 border-white text-white hover:bg-white hover:text-charcoal px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-transparent"
+            type="button"
             onClick={() => window.open('tel:+919740841639')}
           >
             <Phone className="w-5 h-5 mr-2" />

@@ -1,7 +1,10 @@
 import { Instagram, Phone, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/components/cart/Cart";
+import { openZomatoForAmigos } from "@/utils/ZomatoRedirect";
 
 const Footer = () => {
+  const { openCart } = useCart();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -91,15 +94,17 @@ const Footer = () => {
         <div className="flex flex-wrap justify-center gap-4 mt-10 pt-8 border-t border-cream/10">
           <Button
             className="bg-[#E23744] hover:bg-[#c92f3c] text-white px-6 py-5 rounded-full"
-            onClick={() => window.open('https://www.zomato.com', '_blank')}
+            type="button"
+            onClick={openZomatoForAmigos}
           >
-            🍽️ Order on Zomato
+            🍽️ Amigos Kitchen on Zomato
           </Button>
           <Button
-            className="bg-[#FC8019] hover:bg-[#e67316] text-white px-6 py-5 rounded-full"
-            onClick={() => window.open('https://www.swiggy.com', '_blank')}
+            className="bg-warm-orange hover:bg-warm-orange-dark text-white px-6 py-5 rounded-full"
+            type="button"
+            onClick={openCart}
           >
-            🛵 Order on Swiggy
+            🛒 View Cart & Checkout
           </Button>
         </div>
       </div>
