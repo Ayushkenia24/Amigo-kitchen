@@ -12,11 +12,60 @@ dist
 dist-ssr
 *.local
 
+# Environment files (often contain secrets)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Secret keys / certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# Cloud / tooling credentials
+.aws/
+.gcp/
+.azure/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Caches / coverage / temp
+coverage/
+.nyc_output/
+.cache/
+.parcel-cache/
+.turbo/
+.vercel/
+.next/
+out/
+.svelte-kit/
+.vite/
+*.tsbuildinfo
+
+# Package manager caches (optional but keeps repo clean)
+.npm/
+.pnpm-store/
+.yarn/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.suo
 *.ntvs*
 *.njsproj
